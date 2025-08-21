@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+	<meta name="viewport"content=device-width,initial-scale=1.0">
+  <title>Résultats Scolaires - École Française Saint Léon</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #f0f4ff, #dbe9ff);
+      margin: 0;
+      padding: 0;
+      color: #333;
+}
+
+    header {
+      background-color: #003366;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+}
+
+.logo {
+      width: 100px;
+      animation: vaEtVient 3s infinite ease-in-out;
+}
+
+    @keyframes vaEtVient {
+      0% { transform: scale(1);}
+      50% { transform: scale(1.2);}
+      100% { transform: scale(1);}
+}
+
+.school-name {
+      font-size: 20px;
+	Color:#FF4C4C;
+	Top:-10px;
+      white-space: nowrap;
+      overflow: hidden;
+      position: relative;
+      animation: defilement 30s linear infinite;
+}
+.année {
+  	font-weight: bold;
+	Top:-20px;
+ 	font-size: 1.5em;
+  	display: inline-block;
+  	animation: zoomCouleur 5s ease-in-out infinite;
+}
+
+/* Animation combinée: zoom + couleur */
+@keyframes zoomCouleur {
+  0%   { transform: scale(1);   color: green;}
+  33%  { transform: scale(0.9); color: yellow;}
+  66%  { transform: scale(1.1); color: red;}
+  100% { transform: scale(1);   color: green;}
+}
+
+
+.Slogan {
+      font-size: 18px;
+	Top:-15px;
+      white-space: nowrap;
+      overflow: hidden;
+      position: relative;
+      animation: defilement Os linear infinite;
+}
+
+.année {
+      font-size: 20px;
+	Top:-17px;
+      white-space: nowrap;
+      overflow: hidden;
+      position: relative;
+      animation: defilement Os linear infinite;
+}
+
+    @keyframes defilement {
+      0% { transform: translateX(100%);}
+      100% { transform: translateX(-100%);}
+}
+
+    main {
+      max-width: 800px;
+      margin: auto;
+      padding: 30px;
+}
+
+.search-section {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+}
+
+.search-section input {
+      width: 70%;
+      padding: 10px;
+      margin-right: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+}
+
+.search-section button {
+      padding: 10px 20px;
+      background-color: #003366;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+}
+
+.search-section button:hover {
+      background-color: #0055aa;
+}
+
+.result-section {
+      margin-top: 30px;
+      background-color: #fff;
+      padding: 20px;
+      border-left: 5px solid #003366;
+      border-radius: 10px;
+      display: none;
+}
+
+.sexe-icon {
+      width: 40px;
+      vertical-align: middle;
+      margin-left: 10px;
+}
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #003366;
+      color: white;
+      margin-top: 50px;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Logo École" class="logo">
+	<H1 class="nom-ecole">COMPLEXE SCOLAIRE JOSEPH BIKOKO</H1>
+<P class="Slogan">Ecole d'excellence - josephbikoko21@gmail.com - 066681091 / 065292598 </P>
+ 	<P class="année"> Année scolaire 2025–2026</P>
+    <div class="school-name">Portail officiel de publication des résultats en ligne - Le Numérique au service de l'éduaction</div>
+   
+  </header>
+
+  <main>
+    <section class="search-section">
+      <h2>🔍 Consulter les résultats</h2>
+      <form id="searchForm">
+        <input type="text" id="searchInput" placeholder="Entrez votre nom ou matricule" required>
+        <button type="submit">Rechercher</button>
+      </form>
+    </section>
+
+    <section id="resultSection" class="result-section"></section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 École Française Saint Léon. Tous droits réservés.</p>
+  </footer>
+
+  <script>
+    const eleves = [
+      {
+        matricule: "JB240036",
+        nom: "ABA GANGOUE",
+        prenom: "ALBERTO SM",
+        sexe: "M",
+        classe: "Première D2",
+        moyenne: 4.9,
+        observation: "Redouble la classe",
+        prochaineClasse: "Première D"
+},
+      {
+        matricule: "JB201278",
+        nom: "ABALOU",
+        prenom: "Eunice",
+        sexe: "F",
+        classe: "Première A",
+        moyenne: 7.73,
+        observation: "Redouble la classe",
+        prochaineClasse: "Première A"
+},
+      {
+        matricule: "JB201454",
+        nom: "ABOKOMA",
+        prenom: "JULIANA CLAVERNA",
+        sexe: "F",
+classe: "Première D2",
+        moyenne: 12.17,
+        observation: "Passe en classe supérieure",
+        prochaineClasse: "Terminale D"
+},
+  {
+    matricule: "JB240036",
+    nom: "ABA GANGOUE",
+    prenom: "ALBERTO SM",
+    sexe: "M",
+    classe: "Première D2",
+    moyenne: 4.9,
+    observation: "Redouble la classe",
+    prochaineClasse: "Première D"
+},
+  {
+    matricule: "JB201278",
+    nom: "ABALOU",
+    prenom: "Eunice",
+    sexe: "F",
+    classe: "Première A",
+    moyenne: 7.73,
+    observation: "Redouble la classe",
+    prochaineClasse: "Première A"
+},
+  {
+    matricule: "JB201454",
+    nom: "ABOKOMA",
+    prenom: "JULIANA CLAF",
+    sexe: "F",
+    classe: "Première D2",
+    moyenne: 12.17,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale D"
+},
+  {
+    matricule: "JB240003",
+    nom: "AKA",
+    prenom: "AMELIE FLORE",
+    sexe: "F",
+    classe: "Seconde G-A",
+    moyenne: 6.0,
+    observation: "Abondant",
+    prochaineClasse: "Seconde G"
+},
+  {
+    matricule: "JB306000",
+    nom: "AKOULA",
+    prenom: "WILLIAM ARI",
+    sexe: "M",
+    classe: "4ème A",
+    moyenne: 13.84,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "3ème"
+},
+  {
+    matricule: "JB306001",
+    nom: "AKOULALA",
+    prenom: "REBECCA FELI",
+    sexe: "F",
+    classe: "4ème B",
+    moyenne: 9.1,
+    observation: "Racheté(e) par le conseil",
+    prochaineClasse: "3ème"
+},
+  {
+    matricule: "JB240007",
+    nom: "AMINE",
+    prenom: "JESSICA JESM",
+    sexe: "F",
+    classe: "Première C",
+    moyenne: 5.57,
+    observation: "Abondant",
+    prochaineClasse: "Première C"
+},
+  {
+    matricule: "JB240039",
+    nom: "AMONA RAX",
+    prenom: "MELEK",
+    sexe: "M",
+    classe: "Première D2",
+    moyenne: 3.86,
+    observation: "Abondant",
+    prochaineClasse: "Première D"
+},
+  {
+    matricule: "JB240449",
+    nom: "AMPION",
+    prenom: "Laurette Carf",
+    sexe: "F",
+    classe: "6ème B",
+    moyenne: 2.05,
+    observation: "Redouble la classe",
+    prochaineClasse: "6ème"
+},
+  {
+    matricule: "JB240032",
+    nom: "ANADIF",
+    prenom: "OUMAR",
+    sexe: "M",
+    classe: "Première G-A",
+    moyenne: 11.26,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale G"
+},
+  {
+    matricule: "JB241129",
+    nom: "ANDZALA EN",
+    prenom: "MARIANA OLF",
+    sexe: "F",
+    classe: "Seconde C1",
+    moyenne: 11.89,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Première C"
+},
+  {
+    matricule: "JB241133",
+    nom: "ANDZOUANI KENNETH",
+    prenom: "GILBERT",
+    sexe: "M",
+    classe: "Seconde G-A",
+    moyenne: 12.95,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Première G"
+},
+  {
+    matricule: "JB240325",
+    nom: "ANDZOUANI",
+    prenom: "BRENDA CLUM",
+    sexe: "F",
+    classe: "Première G-A",
+    moyenne: 11.99,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale G"
+},
+  {
+    matricule: "JB240325",
+    nom: "ANGAGA",
+    prenom: "Jo-Bonheur",
+    sexe: "M",
+    classe: "Seconde G-A",
+    moyenne: 12.95,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Première G"
+},
+  {
+    matricule: "JB240670",
+    nom: "ANKABI",
+    prenom: "BONHEUR-PHE",
+    sexe: "M",
+    classe: "Première G-A",
+    moyenne: 12.01,
+    observation: "Racheté(e) par le conseil",
+    prochaineClasse: "Terminale G"
+},
+  {
+    matricule: "JB240175",
+    nom: "ANKOUA",
+    prenom: "DRID PARKER",
+    sexe: "M",
+    classe: "Première G-A",
+    moyenne: 12.95,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale G"
+},
+  {
+    matricule: "JB240017",
+    nom: "ANSAKO",
+    prenom: "ANDERTICA MF",
+    sexe: "F",
+    classe: "Première G-A",
+    moyenne: 12.95,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale G"
+},
+  {
+    matricule: "JB240338",
+    nom: "ATIBAYEBA",
+    prenom: "GUILENE MY",
+    sexe: "F",
+classe: "Première G-A",
+    moyenne: 12.95,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale G"
+},
+ {
+    matricule: "JB240338",
+    nom: "ATIBAYEBA",
+    prenom: "GUILENE MY",
+    sexe: "F",
+    classe: "Première G-A",
+    moyenne: 12.95,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale G"
+},
+  {
+    matricule: "JB240339",
+    nom: "BAGALA",
+    prenom: "JEAN MARC",
+    sexe: "M",
+    classe: "Première D2",
+    moyenne: 10.5,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale D"
+},
+  {
+    matricule: "JB240340",
+    nom: "BANGUI",
+    prenom: "CLARISSE",
+    sexe: "F",
+    classe: "Première A",
+    moyenne: 9.8,
+    observation: "Racheté(e) par le conseil",
+    prochaineClasse: "Terminale A"
+},
+  {
+    matricule: "JB240341",
+    nom: "BASSOKA",
+    prenom: "WILFRIED",
+    sexe: "M",
+    classe: "Première G-A",
+    moyenne: 13.2,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale G"
+},
+  {
+    matricule: "JB240342",
+    nom: "BAYO",
+    prenom: "FLORENT",
+    sexe: "M",
+    classe: "Première C",
+    moyenne: 11.7,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale C"
+},
+  {
+    matricule: "JB240343",
+    nom: "BENGA",
+    prenom: "JULIETTE",
+    sexe: "F",
+    classe: "Première D2",
+    moyenne: 8.9,
+    observation: "Redouble la classe",
+    prochaineClasse: "Première D"
+},
+  {
+    matricule: "JB240344",
+    nom: "BOKO",
+    prenom: "ARNAUD",
+    sexe: "M",
+    classe: "Première G-A",
+    moyenne: 12.3,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale G"
+},
+  {
+    matricule: "JB240345",
+    nom: "BOUANGA",
+    prenom: "MIREILLE",
+    sexe: "F",
+    classe: "Première A",
+    moyenne: 6.4,
+    observation: "Abondant",
+    prochaineClasse: "Première A"
+},
+  {
+    matricule: "JB240346",
+    nom: "BOUYA",
+    prenom: "PATRICK",
+    sexe: "M",
+    classe: "Première D2",
+    moyenne: 10.9,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale D"
+},
+  {
+    matricule: "JB240347",
+    nom: "BRAZZO",
+    prenom: "JESSICA",
+    sexe: "F",
+    classe: "Première C",
+    moyenne: 9.5,
+    observation: "Racheté(e) par le conseil",
+    prochaineClasse: "Terminale C"
+},
+  {
+    matricule: "JB240348",
+    nom: "DIALLO",
+    prenom: "MOHAMED",
+    sexe: "M",
+    classe: "Première G-A",
+    moyenne: 14.1,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale G"
+},
+  {
+    matricule: "JB240349",
+    nom: "DIASSO",
+    prenom: "FATOU",
+    sexe: "F",
+    classe: "Première A",
+    moyenne: 11.3,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale A"
+},
+  {
+    matricule: "JB240350",
+    nom: "DJANGO",
+    prenom: "KARIM",
+    sexe: "M",
+    classe: "Première D2",
+    moyenne: 7.6,
+    observation: "Redouble la classe",
+    prochaineClasse: "Première D"
+},
+  {
+    matricule: "JB240351",
+    nom: "DOUMBA",
+    prenom: "NADINE",
+    sexe: "F",
+    classe: "Première C",
+    moyenne: 12.0,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale C"
+},
+  {
+    matricule: "JB240352",
+    nom: "FAYE",
+    prenom: "ISMAEL",
+    sexe: "M",
+    classe: "Première G-A",
+    moyenne: 13.7,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale G"
+},
+
+{
+    matricule: "JB240627",
+    nom: "MABELET-NGOUETE",
+    prenom: "EMMANUEL BIENVENU",
+    sexe: "M",
+    classe: "Première G-B",
+    moyenne: 10.04,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale G"
+},
+  {
+    matricule: "JB230180",
+    nom: "MABIALA BANZOUZI",
+    prenom: "BELVY MARIA ANGELA",
+    sexe: "F",
+    classe: "5ème A",
+    moyenne: 12.69,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "4ème"
+},
+  {
+    matricule: "JB230663",
+    nom: "MABICA BOUDOU",
+    prenom: "ALDIE LORICIA",
+    sexe: "F",
+    classe: "Première C",
+    moyenne: 13.36,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale C"
+},
+  {
+    matricule: "JB241238",
+    nom: "MABIKA",
+    prenom: "Nathan",
+    sexe: "M",
+    classe: "5ème A",
+    moyenne: 12.11,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "4ème"
+},
+  {
+    matricule: "JB240952",
+    nom: "MABOUYI",
+    prenom: "IVAN DIEU LEVEUX SERGE",
+    sexe: "M",
+    classe: "Seconde G-A",
+    moyenne: 11.87,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Première G"
+},
+  {
+    matricule: "JB240494",
+    nom: "MACKOSSO",
+    prenom: "MOISE BENI RAHIM",
+    sexe: "M",
+    classe: "Première D2",
+    moyenne: 9.16,
+    observation: "Racheté(e) par le conseil",
+    prochaineClasse: "Terminale D"
+},
+  {
+    matricule: "JB230185",
+    nom: "MADZOU",
+    prenom: "Destinée",
+    sexe: "F",
+    classe: "4ème B",
+    moyenne: 10.85,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "3ème"
+},
+  {
+    matricule: "JB230186",
+    nom: "MADZOU",
+    prenom: "Destin",
+    sexe: "M",
+    classe: "5ème B",
+    moyenne: 11.02,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "4ème"
+},
+  {
+    matricule: "JB240450",
+    nom: "MAFOULE",
+    prenom: "BEN HAEL BLESSON",
+    sexe: "M",
+    classe: "Seconde C2",
+    moyenne: 10.71,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Première C"
+},
+  {
+    matricule: "JB240056",
+    nom: "MAFOUTA",
+    prenom: "ABIGAELLE EMMANUELLE",
+    sexe: "F",
+    classe: "Seconde G-B",
+    moyenne: 11.52,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Première G"
+},
+  {
+    matricule: "JB240801",
+    nom: "MATOKO",
+    prenom: "LOUVIR JEAN",
+    sexe: "M",
+    classe: "Seconde G-B",
+    moyenne: 12.1,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Première G"
+},
+  {
+    matricule: "JB240422",
+    nom: "MATONDO",
+    prenom: "BURCIA ANGELICA DELAINA",
+    sexe: "F",
+    classe: "Seconde G-A",
+    moyenne: 12.1,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Première G"
+},
+  {
+    matricule: "JB240164",
+    nom: "MATONDO",
+    prenom: "JEAN MARTINIQUESE ROONEY",
+    sexe: "M",
+    classe: "Seconde G-B",
+    moyenne: 9.06,
+    observation: "Racheté(e) par le conseil",
+    prochaineClasse: "Première G"
+},
+  {
+    matricule: "JB220341",
+    nom: "MATONDO MIENANZAN",
+    prenom: "GELFRAN JOVIAL",
+    sexe: "M",
+    classe: "Première D1",
+    moyenne: 9.2,
+    observation: "Racheté(e) par le conseil",
+    prochaineClasse: "Terminale D"
+},
+  {
+    matricule: "JB241239",
+    nom: "MATONDO",
+    prenom: "Jean Roones",
+    sexe: "M",
+    classe: "Seconde G-B",
+    moyenne: 1.2,
+    observation: "Abondant",
+    prochaineClasse: "Seconde G"
+},
+  {
+    matricule: "JB240970",
+    nom: "MAVOUNGOU",
+    prenom: "KENDY",
+    sexe: "M",
+    classe: "Première D2",
+    moyenne: 1.18,
+    observation: "Abondant",
+    prochaineClasse: "Première D"
+},
+  {
+    matricule: "JB240159",
+    nom: "MAVOUNGOU KOUKEB",
+    prenom: "LOUISE HOCHEA",
+    sexe: "F",
+    classe: "Seconde C1",
+    moyenne: 13.25,
+    observation: "Passe en classe supérieure",
+prochaineClasse: "Première C"
+},
+  {
+    matricule: "JB240131",
+    nom: "MAYANGA",
+    prenom: "JULIANNA DOUCE",
+    sexe: "F",
+    classe: "Seconde A",
+    moyenne: 11.2,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Première A"
+},
+  {
+    matricule: "JB240451",
+    nom: "MAYET AKIRI",
+    prenom: "DOM MARISIA ROSE",
+    sexe: "F",
+    classe: "Première D2",
+    moyenne: 9.65,
+    observation: "Racheté(e) par le conseil",
+    prochaineClasse: "Terminale D"
+},
+  {
+    matricule: "JB240454",
+    nom: "MAYET AKIRI",
+    prenom: "Déograçias kimia",
+    sexe: "F",
+    classe: "5ème B",
+    moyenne: 10.18,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "4ème"
+},
+{
+    matricule: "JB240455",
+    nom: "SANGOU",
+    prenom: "MARCEL",
+    sexe: "M",
+    classe: "Première D2",
+    moyenne: 10.2,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale D"
+},
+  {
+    matricule: "JB240456",
+    nom: "SASSOU",
+    prenom: "JULIA",
+    sexe: "F",
+    classe: "Première A",
+    moyenne: 9.4,
+    observation: "Racheté(e) par le conseil",
+    prochaineClasse: "Terminale A"
+},
+  {
+    matricule: "JB240457",
+    nom: "SAVANA",
+    prenom: "KIM",
+    sexe: "F",
+    classe: "Première C",
+    moyenne: 11.8,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale C"
+},
+  {
+    matricule: "JB240458",
+    nom: "SAYO",
+    prenom: "JORDAN",
+    sexe: "M",
+    classe: "Première G-A",
+    moyenne: 13.1,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale G"
+},
+  {
+    matricule: "JB240459",
+    nom: "SENGA",
+    prenom: "MIREILLE",
+    sexe: "F",
+    classe: "Première D2",
+    moyenne: 8.7,
+    observation: "Redouble la classe",
+    prochaineClasse: "Première D"
+},
+  {
+    matricule: "JB240460",
+    nom: "SILOU",
+    prenom: "PATRICK",
+    sexe: "M",
+    classe: "Première G-A",
+    moyenne: 12.6,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale G"
+},
+  {
+    matricule: "JB240461",
+    nom: "SITA",
+    prenom: "JESSICA",
+    sexe: "F",
+    classe: "Première C",
+    moyenne: 10.9,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale C"
+},
+  {
+    matricule: "JB240462",
+    nom: "SOUKOU",
+    prenom: "WILLIAM",
+    sexe: "M",
+    classe: "Première D2",
+    moyenne: 9.8,
+    observation: "Racheté(e) par le conseil",
+    prochaineClasse: "Terminale D"
+},
+  {
+    matricule: "JB240463",
+    nom: "TCHICAYA",
+    prenom: "FLORIAN",
+    sexe: "M",
+    classe: "Première G-A",
+    moyenne: 14.2,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale G"
+},
+  {
+    matricule: "JB240464",
+    nom: "TCHISSAMOU",
+    prenom: "MARIE",
+    sexe: "F",
+    classe: "Première A",
+    moyenne: 11.5,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale A"
+},
+  {
+    matricule: "JB240465",
+    nom: "TSIBA",
+    prenom: "JORDY",
+    sexe: "M",
+    classe: "Première D2",
+    moyenne: 10.7,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale D"
+},
+  {
+    matricule: "JB240466",
+    nom: "VOUNDI",
+    prenom: "CLARISSE",
+    sexe: "F",
+    classe: "Première C",
+    moyenne: 12.3,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale C"
+},
+  {
+    matricule: "JB240467",
+    nom: "YOKA",
+    prenom: "BENJAMIN",
+    sexe: "M",
+    classe: "Première G-A",
+    moyenne: 13.9,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale G"
+},
+  {
+    matricule: "JB240468",
+    nom: "ZANOU",
+    prenom: "FLORE",
+    sexe: "F",
+    classe: "Première A",
+    moyenne: 10.6,
+    observation: "Passe en classe supérieure",
+    prochaineClasse: "Terminale A"
+},
+  {
+    matricule: "JB240469",
+    nom: "ZONZA",
+    prenom: "KARL",
+    sexe: "M",
+    classe: "Première D2",
+    moyenne: 8.4,
+    observation: "Redouble la classe",
+    prochaineClasse: "Première D"
+}
+
+      // Tu peux ajouter tous les autres élèves ici
+    ];
+
+    document.getElementById('searchForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const resultSection = document.getElementById('resultSection');
+      resultSection.style.display = 'block';
+
+      const result = eleves.find(el =>
+        el.matricule.toLowerCase() === query || el.nom.toLowerCase() === query
+);
+
+      if (result) {
+        const icon = result.sexe === "M"
+? '<img src="https://cdn-icons-png.flaticon.com/512/236/236831.png" class="sexe-icon" alt="Homme">'
+: '<img src="https://cdn-icons-png.flaticon.com/512/236/236832.png" class="sexe-icon" alt="Femme">';
+
+        resultSection.innerHTML = `
+          <h3>Résultats de ${result.prenom} ${result.nom}</h3>
+          <p><strong>Matricule:</strong> ${result.matricule}</p>
+          <p><strong>Sexe:</strong> ${result.sexe} ${icon}</p>
+          <p><strong>Classe actuelle:</strong> ${result.classe}</p>
+          <p><strong>Moyenne annuelle:</strong> ${result.moyenne}/20</p>
+          <p><strong>Observation:</strong> ${result.observation}</p>
+          <p><strong>Prochaine classe:</strong> ${result.prochaineClasse}</p>
+        `;
+} else {
+        resultSection.innerHTML = `<p>Aucun résultat trouvé pour "${query}".</p>`;
+}
+});
+  </script>
+</body>
+</html>
